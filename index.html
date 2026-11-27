@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#103b70"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Academia SL"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Academia Comercial | Sem Limite Telecom</title>
+<style>
+:root{--navy:#103b70;--blue:#1769aa;--orange:#f28c28;--bg:#f3f6fa;--ink:#172536;--muted:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Arial,sans-serif}
+header{background:linear-gradient(115deg,#0b2e59,#1769aa);color:white;padding:22px max(22px,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800;font-size:19px;letter-spacing:.2px}.brand small{display:block;font-size:11px;font-weight:500;opacity:.8;letter-spacing:1.5px}
+main{max-width:1120px;margin:28px auto;padding:0 18px}.hero{background:white;border-radius:18px;padding:28px;box-shadow:0 5px 22px #16324f0d;margin-bottom:20px}
+h1{font-size:28px;margin:0 0 8px}h2{font-size:20px;margin:0 0 14px}h3{font-size:16px;margin:0 0 8px}.muted{color:var(--muted)}.tag{display:inline-block;background:#fff1df;color:#96500a;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 3px 14px #16324f08}.metric{font-size:30px;font-weight:800;color:var(--navy)}button,.btn{border:0;background:var(--blue);color:white;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}button.secondary{background:#eaf1f8;color:var(--navy)}button.orange{background:var(--orange);color:#281500}button:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:8px;margin:6px 0 13px;font:inherit;background:white}label{font-weight:700;font-size:13px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.bar{height:9px;background:#e8edf3;border-radius:20px;overflow:hidden;margin:10px 0}.bar span{display:block;height:100%;background:#1e9b70}
+.lesson{border:1px solid var(--line);border-radius:12px;padding:15px;margin:10px 0;background:white}.lesson p{margin:5px 0}.hidden{display:none!important}.notice{padding:12px 14px;background:#eef6ff;border-left:4px solid var(--blue);border-radius:7px;margin:14px 0}
+.option{display:block;border:1px solid var(--line);padding:11px;border-radius:9px;margin:8px 0;font-weight:400;cursor:pointer}.option input{width:auto;margin:0 8px 0 0}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}h1{font-size:23px}.hero{padding:20px}}
+
+@media(max-width:600px){
+ body{font-size:16px;padding-bottom:env(safe-area-inset-bottom)}
+ header{padding:calc(14px + env(safe-area-inset-top)) 16px 14px}
+ main{margin:14px auto;padding:0 12px}
+ .hero{padding:18px;border-radius:14px}
+ .card{padding:15px}
+ button,.btn{min-height:46px;padding:12px 15px;font-size:15px}
+ input,select,textarea{min-height:46px;font-size:16px}
+ .lesson{align-items:flex-start;flex-direction:column}
+ .lesson button{width:100%}
+ .row.between{align-items:flex-start}
+ td,th{padding:9px 7px;font-size:13px}
+ .metric{font-size:26px}
+}
+</style></head>
+<body>
+<header><div class="brand">SEM LIMITE <span style="color:#ffae54">TELECOM</span><small>ACADEMIA COMERCIAL</small></div><div id="userbar" class="row"></div></header>
+<main>
+<section id="login" class="hero">
+<span class="tag">TREINAMENTO INTERNO</span><h1>Bem-vinda à Academia Comercial</h1>
+<p class="muted">Aprenda a apresentar Link Dedicado Empresarial, responder dúvidas e conduzir oportunidades comerciais.</p>
+<div class="grid">
+<div><label>Entrar como</label><select id="role"><option value="student">Vendedora</option><option value="admin">Administrador</option></select></div>
+<div id="student-field"><label>Nome da vendedora</label><select id="student"><option>Ana</option><option>Bruna</option><option>Carla</option></select></div>
+</div>
+<div class="notice"><b>Protótipo demonstrativo:</b> os acessos e resultados ficam somente neste navegador. Não use dados ou senhas reais nesta versão.</div>
+<button onclick="enter()">Acessar treinamento</button>
+</section>
+
+<section id="app" class="hidden">
+<div class="hero row between"><div><span class="tag" id="role-tag">ÁREA DA VENDEDORA</span><h1 id="welcome">Olá!</h1><p class="muted" id="intro">Continue seu treinamento.</p></div><div><button class="secondary" onclick="logout()">Sair</button></div></div>
+<div id="student-view">
+<div class="grid" style="margin-bottom:18px">
+<div class="card"><div class="muted">Seu progresso</div><div class="metric" id="progress">0%</div><div class="bar"><span id="progressbar" style="width:0%"></span></div></div>
+<div class="card"><div class="muted">Média das avaliações</div><div class="metric" id="average">—</div><div class="muted">Aprovação por módulo: 80%</div></div>
+<div class="card"><div class="muted">Certificação</div><div class="metric" id="cert">Em curso</div><div class="muted">Conclua os 5 módulos.</div></div>
+</div>
+<h2>Trilha de aprendizagem</h2><div id="modules"></div>
+</div>
+<div id="admin-view" class="hidden">
+<h2>Painel do gestor</h2>
+<div class="card" style="margin:16px 0">
+<h3>Cadastrar aluno ou vendedor</h3>
+<p class="muted">Crie um perfil para a pessoa acessar a trilha de treinamento neste dispositivo.</p>
+<form id="student-form" onsubmit="addStudent(event)" class="grid">
+<div><label>Nome completo *</label><input id="new-student-name" required maxlength="80" placeholder="Ex.: Maria da Silva"></div>
+<div><label>E-mail (opcional)</label><input id="new-student-email" type="email" maxlength="120" placeholder="maria@empresa.com.br"></div>
+<div><label>Telefone / WhatsApp (opcional)</label><input id="new-student-phone" maxlength="30" placeholder="(11) 99999-9999"></div>
+<div style="align-self:end"><button type="submit">Cadastrar pessoa</button></div>
+</form>
+<div id="student-form-message" class="muted" aria-live="polite"></div>
+</div>
+<div class="card" style="margin:16px 0"><h3>Alunos e vendedores cadastrados</h3><div style="overflow:auto"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Ação</th></tr></thead><tbody id="student-list"></tbody></table></div></div>
+<div class="grid" id="admin-metrics"></div>
+<div class="card" style="margin-top:16px"><h3>Desempenho das vendedoras</h3><div style="overflow:auto"><table><thead><tr><th>Vendedora</th><th>Módulos aprovados</th><th>Média</th><th>Status</th></tr></thead><tbody id="admin-table"></tbody></table></div></div>
+<div class="notice">Nesta demonstração, o painel apresenta os dados registrados neste navegador. A versão publicada precisará de banco de dados e contas individuais seguras.</div>
+</div>
+</section>
+
+<section id="lesson-view" class="hidden">
+<div class="row between"><button class="secondary" onclick="back()">← Voltar à trilha</button><span class="tag" id="lesson-number"></span></div>
+<div class="hero" style="margin-top:16px"><h1 id="lesson-title"></h1><p class="muted" id="lesson-sub"></p><div id="lesson-content"></div></div>
+<div class="card"><h2>Verificação de aprendizagem</h2><p class="muted">Responda às questões. É necessário acertar pelo menos 80% para aprovar o módulo.</p><form id="quiz" onsubmit="grade(event)"><div id="questions"></div><button type="submit">Enviar respostas</button></form><div id="result"></div></div>
+</section>
+</main><footer>Sem Limite Telecom • Academia Comercial • Material interno de capacitação</footer>
+<script>
+const modules=[
+{title:"Conhecendo o Link Dedicado",sub:"Entenda o produto e identifique o perfil de cliente.",content:`<h3>O que é?</h3><p>Link dedicado é uma conexão empresarial contratada com capacidade definida e condições de serviço estabelecidas em proposta e contrato. É indicado para operações que dependem de conectividade previsível.</p><h3>Para quem oferecer?</h3><ul><li>Empresas com sistemas em nuvem, ERP e telefonia IP.</li><li>Galpões, indústrias, clínicas, escritórios e lojas.</li><li>Empresas que precisam de VPN, acesso remoto ou servidores.</li></ul><div class="notice">Não prometa disponibilidade ou desempenho absoluto. Apresente sempre as condições da proposta e do contrato.</div>`,qs:[["Qual é a principal proposta do link dedicado?",["Conexão empresarial com capacidade e condições contratadas","Internet gratuita","Wi-Fi público"],0],["O que a vendedora deve fazer antes de prometer atendimento?",["Garantir qualquer prazo","Consultar disponibilidade e condições comerciais/técnicas","Oferecer qualquer velocidade"],1],["Qual empresa pode ter interesse?",["Somente residências","Empresas que dependem de sistemas e conectividade","Apenas escolas"],1]]},
+{title:"Conceitos técnicos sem complicação",sub:"Full Duplex, IP público e blocos IPv4.",content:`<h3>Full Duplex</h3><p>Permite transmitir e receber dados ao mesmo tempo. Quando contratado em 100 Mbps simétricos, por exemplo, a referência é 100 Mbps de download e 100 Mbps de upload.</p><h3>IP fixo e IP público</h3><p>IP público é um endereço roteável na internet. IP fixo permanece estável conforme a contratação. Pode ser usado em VPN, acesso remoto, servidores e outras aplicações, conforme configuração.</p><h3>Blocos IPv4 tradicionais</h3><ul><li><b>/30:</b> 4 endereços no bloco, normalmente 2 utilizáveis.</li><li><b>/29:</b> 8 endereços no bloco, normalmente 6 utilizáveis.</li><li><b>/28:</b> 16 endereços no bloco, normalmente 14 utilizáveis.</li></ul><div class="notice">A disponibilidade e a forma de entrega dos IPs devem ser confirmadas pelo time técnico. Em arquiteturas especiais, a quantidade utilizável pode variar.</div>`,qs:[["Full Duplex significa:",["Somente download","Transmitir e receber simultaneamente","Internet sem fio"],1],["Em um bloco IPv4 tradicional /29, quantos endereços são normalmente utilizáveis?",["2","6","14"],1],["Para que um IP público pode ser usado?",["VPN e acesso remoto, entre outras aplicações","Aumentar automaticamente a velocidade do Wi-Fi","Substituir o roteador"],0],["O que fazer se o cliente pedir uma quantidade específica de IPs?",["Escolher sem consultar","Registrar a necessidade e validar com o técnico","Prometer qualquer bloco"],1]]},
+{title:"SLA, suporte e prazo de reparo",sub:"Explique compromissos de serviço com clareza.",content:`<h3>SLA</h3><p>Service Level Agreement é o Acordo de Nível de Serviço. O contrato pode estabelecer metas de disponibilidade, canais e horários de atendimento, prioridades e prazos.</p><h3>MTR / prazo de reparo</h3><p>O prazo de reparo é o período previsto para restabelecer o serviço, conforme definição contratual. Não confunda prazo de resposta, início do atendimento e reparo concluído.</p><div class="notice"><b>Regra comercial:</b> nunca prometa “reparo em 4 horas” ou disponibilidade de 99,9% sem confirmar que esses indicadores constam da oferta e do contrato aplicável.</div>`,qs:[["O que é SLA?",["Acordo de Nível de Serviço","Endereço IP","Tipo de cabo"],0],["Prazo de resposta e prazo de reparo são:",["Sempre a mesma coisa","Indicadores diferentes que devem ser definidos","Uma velocidade"],1],["Se perguntarem sobre SLA de 4 horas, a vendedora deve:",["Confirmar a condição da oferta/contrato antes de afirmar","Garantir verbalmente","Ignorar a pergunta"],0]]},
+{title:"Abordagem telefônica e objeções",sub:"Conduza a conversa, descubra a necessidade e gere interesse.",content:`<h3>Abertura sugerida</h3><p>“Boa tarde! Meu nome é [nome], falo da Sem Limite Telecom. Nós oferecemos soluções de conectividade dedicada para empresas. Quem é a pessoa responsável por internet ou infraestrutura de TI?”</p><h3>Perguntas de descoberta</h3><ul><li>Qual é a atividade da empresa?</li><li>Quantos usuários ou unidades utilizam a conexão?</li><li>Usam sistemas em nuvem, VPN, câmeras ou telefonia IP?</li><li>Qual velocidade possuem hoje? Há instabilidade ou lentidão?</li><li>Precisam de IP público ou SLA específico?</li></ul><h3>Objeção: “Já tenho internet”</h3><p>“Perfeito. Muitas empresas já possuem conexão. Posso entender se ela atende bem às necessidades de operação e avaliar se uma solução dedicada faria sentido como principal ou contingência?”</p>`,qs:[["Qual é o objetivo das perguntas de descoberta?",["Entender a necessidade da empresa","Fazer a ligação durar mais","Evitar registrar informações"],0],["O cliente diz que já tem internet. Qual a melhor resposta?",["Dizer que a outra empresa é ruim","Entender se o serviço atual atende e explorar necessidades","Encerrar imediatamente"],1],["A vendedora não sabe responder uma pergunta técnica. Deve:",["Inventar uma resposta","Registrar a dúvida e consultar a equipe técnica","Prometer que tudo é possível"],1]]},
+{title:"Qualificação e fechamento",sub:"Registre dados completos e encaminhe a oportunidade.",content:`<h3>Dados para proposta</h3><ul><li>Razão social e CNPJ.</li><li>Nome e contato do responsável.</li><li>Endereço completo e CEP de instalação.</li><li>Velocidade desejada e uso da conexão.</li><li>Necessidade de IP público e quantidade estimada.</li><li>SLA ou prazo de reparo solicitado.</li><li>Prazo desejado para instalação.</li></ul><h3>Fechamento sugerido</h3><p>“Com essas informações, vamos verificar a viabilidade técnica e preparar uma proposta adequada. Qual é o melhor e-mail ou WhatsApp para encaminharmos?”</p><div class="notice">A proposta depende de análise de viabilidade, validação técnica e condições comerciais vigentes.</div>`,qs:[["Qual dado é indispensável para avaliar a instalação?",["Endereço completo do local","Cor favorita do cliente","Marca do celular"],0],["A vendedora deve confirmar a instalação antes da viabilidade?",["Sim, sempre","Não. Deve encaminhar para análise","Pode escolher uma data por conta própria"],1],["O que fazer após enviar a proposta?",["Acompanhar o cliente e registrar o retorno","Apagar o contato","Esperar sem acompanhamento"],0]]}
+];
+let currentUser=null,currentModule=0;
+const DEFAULT_STUDENTS=[{name:"Ana",email:"",phone:""},{name:"Bruna",email:"",phone:""},{name:"Carla",email:"",phone:""}];
+function getStudents(){let v=JSON.parse(localStorage.getItem("sl_students")||"null");if(!Array.isArray(v)){v=DEFAULT_STUDENTS;saveStudents(v)}return v}
+function saveStudents(v){localStorage.setItem("sl_students",JSON.stringify(v))}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function refreshStudentOptions(){let sel=document.getElementById("student"),old=sel.value;sel.innerHTML=getStudents().map(x=>`<option value="${esc(x.name)}">${esc(x.name)}</option>`).join("");if(getStudents().some(x=>x.name===old))sel.value=old}
+function addStudent(e){e.preventDefault();let name=document.getElementById("new-student-name").value.trim(),email=document.getElementById("new-student-email").value.trim(),phone=document.getElementById("new-student-phone").value.trim(),msg=document.getElementById("student-form-message");if(!name){msg.textContent="Informe o nome.";return}let list=getStudents();if(list.some(x=>x.name.toLocaleLowerCase("pt-BR")===name.toLocaleLowerCase("pt-BR"))){msg.textContent="Já existe uma pessoa cadastrada com esse nome.";return}list.push({name,email,phone});saveStudents(list);document.getElementById("student-form").reset();refreshStudentOptions();renderAdmin();msg.textContent="Cadastro adicionado neste navegador. Ainda não cria uma conta com senha nem sincroniza com outros dispositivos."}
+function removeStudent(name){if(!confirm(`Remover o cadastro de ${name}? O histórico de notas local também será apagado.`))return;saveStudents(getStudents().filter(x=>x.name!==name));let d=getData();delete d[name];saveData(d);refreshStudentOptions();renderAdmin()}
+function getData(){return JSON.parse(localStorage.getItem("sl_academy")||"{}")}
+function saveData(d){localStorage.setItem("sl_academy",JSON.stringify(d))}
+function enter(){let role=document.getElementById("role").value;refreshStudentOptions();if(role!=="admin"&&!getStudents().length){alert("Nenhum aluno ou vendedor cadastrado. Peça ao administrador para cadastrar.");return}currentUser=role==="admin"?"Administrador":document.getElementById("student").value;document.getElementById("login").classList.add("hidden");document.getElementById("app").classList.remove("hidden");document.getElementById("userbar").innerHTML=`<span>${currentUser}</span>`;document.getElementById("role-tag").textContent=role==="admin"?"ÁREA DO ADMINISTRADOR":"ÁREA DA VENDEDORA";document.getElementById("welcome").textContent=role==="admin"?"Painel de acompanhamento":"Olá, "+currentUser+"!";document.getElementById("intro").textContent=role==="admin"?"Acompanhe o desempenho da equipe.":"Continue sua trilha de aprendizagem.";document.getElementById("student-view").classList.toggle("hidden",role==="admin");document.getElementById("admin-view").classList.toggle("hidden",role!=="admin");role==="admin"?renderAdmin():renderStudent()}
+function logout(){currentUser=null;document.getElementById("app").classList.add("hidden");document.getElementById("lesson-view").classList.add("hidden");document.getElementById("login").classList.remove("hidden");document.getElementById("userbar").innerHTML=""}
+function userRecord(n){let d=getData();return d[n]||{}}
+function renderStudent(){let r=userRecord(currentUser),passed=modules.filter((m,i)=>r[i]?.passed).length,avg=Object.values(r).length?Math.round(Object.values(r).reduce((s,x)=>s+x.score,0)/Object.values(r).length):null;document.getElementById("progress").textContent=Math.round(passed/modules.length*100)+"%";document.getElementById("progressbar").style.width=(passed/modules.length*100)+"%";document.getElementById("average").textContent=avg===null?"—":avg+"%";document.getElementById("cert").textContent=passed===5?"Concluído":"Em curso";document.getElementById("modules").innerHTML=modules.map((m,i)=>`<div class="lesson row between"><div><b>${i+1}. ${m.title}</b><p class="muted">${m.sub}</p><small>${r[i]?.passed?"✓ Aprovada • "+r[i].score+"%":r[i]?"Última nota: "+r[i].score+"% • Refaça para aprovar":"Ainda não concluída"}</small></div><button onclick="openModule(${i})">${r[i]?.passed?"Revisar":r[i]?"Tentar novamente":"Iniciar aula"}</button></div>`).join("")}
+function openModule(i){currentModule=i;let m=modules[i];document.getElementById("app").classList.add("hidden");document.getElementById("lesson-view").classList.remove("hidden");document.getElementById("lesson-number").textContent="MÓDULO "+(i+1)+" DE 5";document.getElementById("lesson-title").textContent=m.title;document.getElementById("lesson-sub").textContent=m.sub;document.getElementById("lesson-content").innerHTML=m.content;document.getElementById("questions").innerHTML=m.qs.map((q,j)=>`<div style="margin:18px 0"><b>${j+1}. ${q[0]}</b>${q[1].map((a,k)=>`<label class="option"><input type="radio" name="q${j}" value="${k}" required>${a}</label>`).join("")}</div>`).join("");document.getElementById("result").innerHTML=""}
+function back(){document.getElementById("lesson-view").classList.add("hidden");document.getElementById("app").classList.remove("hidden");renderStudent()}
+function grade(e){e.preventDefault();let m=modules[currentModule],correct=0;m.qs.forEach((q,j)=>{let v=document.querySelector(`input[name="q${j}"]:checked`);if(v&&Number(v.value)===q[2])correct++});let score=Math.round(correct/m.qs.length*100),passed=score>=80,d=getData();d[currentUser]=d[currentUser]||{};d[currentUser][currentModule]={score,passed,attempts:(d[currentUser][currentModule]?.attempts||0)+1};saveData(d);document.getElementById("result").innerHTML=`<div class="notice"><b>${passed?"Módulo aprovado!":"Ainda não atingiu a nota mínima."}</b><br>Sua nota: ${score}%. ${passed?"Você pode avançar para o próximo módulo.":"Revise o conteúdo e tente novamente. É necessário atingir 80%."}</div><button onclick="back()">Voltar à trilha</button>`}
+function renderAdmin(){let d=getData(),students=getStudents(),all=students.map(x=>({n:x.name,r:d[x.name]||{}})),passed=all.reduce((s,x)=>s+modules.filter((m,i)=>x.r[i]?.passed).length,0),attempted=all.reduce((s,x)=>s+Object.keys(x.r).length,0);document.getElementById("student-list").innerHTML=students.length?students.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.email||"—")}</td><td>${esc(x.phone||"—")}</td><td><button class="secondary" onclick="removeStudent(${JSON.stringify(x.name).replace(/</g,"\\u003c")})">Remover</button></td></tr>`).join(""):`<tr><td colspan="4">Nenhum cadastro.</td></tr>`;document.getElementById("admin-metrics").innerHTML=`<div class="card"><div class="muted">Alunos / vendedores</div><div class="metric">${students.length}</div></div><div class="card"><div class="muted">Módulos aprovados</div><div class="metric">${passed}/${students.length*modules.length}</div></div><div class="card"><div class="muted">Avaliações iniciadas</div><div class="metric">${attempted}</div></div>`;document.getElementById("admin-table").innerHTML=all.map(x=>{let p=modules.filter((m,i)=>x.r[i]?.passed).length,vals=Object.values(x.r),avg=vals.length?Math.round(vals.reduce((s,v)=>s+v.score,0)/vals.length)+"%":"—";return `<tr><td>${x.n}</td><td>${p}/5</td><td>${avg}</td><td>${p===5?"Certificada":vals.length?"Em andamento":"Não iniciou"}</td></tr>`}).join("")}
+refreshStudentOptions();
+document.getElementById("role").addEventListener("change",e=>document.getElementById("student-field").classList.toggle("hidden",e.target.value==="admin"));
+</script><script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script></body></html>
