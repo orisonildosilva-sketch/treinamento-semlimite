@@ -1,48 +1,60 @@
-# Academia Comercial Sem Limite Telecom
+# Academia Comercial Sem Limite Telecom — autenticação e banco central
 
-Protótipo web responsivo da Academia Comercial Sem Limite Telecom, com interface adaptada para computador e celular.
+Esta atualização substitui o login demonstrativo por autenticação no servidor, contas individuais e armazenamento PostgreSQL de usuários e resultados das provas. O projeto é entregue como código-fonte para implantação no Windows. **Não está instalado nem publicado automaticamente.**
 
-## Conteúdo do repositório
+## Arquitetura
 
-- `index.html`: aplicação de demonstração.
-- `manifest.webmanifest`: configuração para instalação como aplicativo web (PWA).
-- `sw.js`: cache básico para permitir abertura da interface quando estiver offline após o primeiro acesso.
-- `icon-192.png` e `icon-512.png`: ícones da aplicação.
+- `public/`: interface responsiva e conteúdo dos cinco módulos.
+- `server.js`: API Express, sessões e autorização por função.
+- `server/schema.sql`: tabelas de usuários e tentativas de provas.
+- `server/scripts/create-admin.js`: criação inicial do administrador.
+- PostgreSQL: senhas guardadas com bcrypt; sessões guardadas no PostgreSQL.
 
-## Publicar pelo GitHub
+## Importante sobre GitHub Pages
 
-1. Crie um repositório **Private** chamado `academia-sem-limite` (recomendado enquanto o projeto estiver em desenvolvimento).
-2. Extraia este pacote ZIP no computador.
-3. Entre no repositório no GitHub e clique em **Add file → Upload files**.
-4. Envie todos os arquivos e pastas desta pasta, mantendo `index.html` na raiz do repositório.
-5. Clique em **Commit changes**.
+GitHub Pages só hospeda arquivos estáticos e **não executa Node.js nem conecta esta aplicação ao PostgreSQL**. Para login real, cadastros e notas centralizados, envie o projeto ao GitHub como repositório privado e execute-o no servidor Windows (ou outro host que execute Node.js). Não publique a pasta `public` no Pages como se fosse a versão protegida.
 
-Para publicar uma demonstração estática, pode-se habilitar GitHub Pages em **Settings → Pages**, escolhendo a branch principal e a pasta `/ (root)`. Isso torna o site público se o Pages estiver habilitado; não use essa opção para dados reais ou informações internas.
+## Requisitos
 
-## Limitações importantes desta versão
+- Windows 10/11 64 bits ou Windows Server.
+- Node.js 22 LTS recomendado.
+- PostgreSQL 14 ou superior.
+- HTTPS válido na frente da aplicação para produção.
+- Porta 5432 do PostgreSQL acessível somente localmente; nunca publicar na internet.
 
-Esta entrega é um **protótipo de front-end**. Os cadastros e resultados ficam no armazenamento local (`localStorage`) do navegador utilizado. Portanto:
+## Instalação no Windows (resumo)
 
-- não há banco de dados central;
-- os alunos cadastrados em um computador não aparecem automaticamente em outro;
-- notas e tentativas não são sincronizadas entre dispositivos;
-- a tela de administrador é demonstrativa e não substitui autenticação segura;
-- não existe ainda recuperação de senha, controle de sessão ou API de backend.
-
-**Não utilize esta versão para armazenar dados pessoais reais de vendedores/alunos nem para operar treinamento oficial em produção.** Antes disso, é necessário desenvolver backend, banco de dados, autenticação individual, autorização de administrador, validação no servidor, backups e política de privacidade.
-
-## Desenvolvimento local
-
-Como é uma aplicação estática, para uma visualização simples basta abrir `index.html` no navegador. Para testar PWA/service worker, sirva a pasta por HTTP local ou HTTPS; service workers não funcionam ao abrir o arquivo diretamente (`file://`).
-
-Exemplo com Python instalado:
+1. Crie um banco PostgreSQL chamado `academia_sem_limite` e um usuário dedicado `academia_app` com senha forte. Não reutilize a senha do usuário `postgres`.
+2. Execute o conteúdo de `server/schema.sql` nesse banco usando pgAdmin ou `psql`.
+3. Copie `.env.example` para `.env` e preencha `DATABASE_URL`, `SESSION_SECRET`, `ADMIN_NAME`, `ADMIN_EMAIL` e `ADMIN_PASSWORD`. A senha do administrador deve ter pelo menos 12 caracteres.
+4. Abra PowerShell na pasta do projeto e execute:
 
 ```powershell
-py -m http.server 8080
+npm install
+npm run create-admin
+npm start
 ```
 
-Depois abra `http://localhost:8080`.
+5. Teste localmente em `http://127.0.0.1:3000`. Para produção, configure um proxy HTTPS (IIS com ARR/URL Rewrite ou outro reverse proxy) e só então disponibilize o domínio. A aplicação escuta em `127.0.0.1:3000`; não abra a porta 3000 na internet.
+6. Depois de criar o administrador, remova as variáveis `ADMIN_PASSWORD` e demais variáveis de bootstrap do `.env` ou mantenha apenas o mínimo necessário. Nunca envie `.env` ao GitHub.
 
-## Próxima etapa para produção
+## Primeiro acesso
 
-Implementar uma API de backend e banco de dados PostgreSQL para centralizar usuários, cursos, tentativas, notas e certificados. O banco não deve ser exposto diretamente à internet. Publicar a aplicação somente por HTTPS.
+Use o e-mail e senha definidos para o administrador. Dentro do painel, cadastre cada vendedor com nome, e-mail, telefone e senha inicial. Entregue a senha por canal seguro. Cada pessoa entra com seu próprio e-mail e senha.
+
+## Atualizar no GitHub
+
+1. Abra o repositório privado `treinamento-semlimite`.
+2. Faça upload do conteúdo desta pasta, incluindo `public/`, `server/`, `server.js`, `package.json`, `.env.example`, `.gitignore` e `README.md`.
+3. Não envie `.env`, `node_modules`, backups do banco ou senhas.
+4. Confirme em `Commit changes`.
+5. No servidor Windows, obtenha a versão atualizada do repositório (Git pull ou baixe o ZIP), faça backup antes de substituir os arquivos, execute `npm install` se `package.json` mudou e reinicie o processo Node.
+
+## Segurança e limitações desta entrega
+
+- Login com sessão HTTP-only, SameSite Lax, expiração de 8 horas e limitação de tentativas.
+- Senhas armazenadas com bcrypt. A senha inicial é definida pelo administrador. Não há fluxo de recuperação de senha nesta versão.
+- O administrador gerencia contas de vendedor e consulta notas. O vendedor consulta apenas seus próprios resultados.
+- A pontuação e a correção das respostas são calculadas no servidor; o gabarito fica no backend, não no JavaScript público.
+- Antes do uso real, faça backup, teste contas, revise HTTPS, firewall, política de privacidade e recuperação de senha.
+- O projeto não altera serviços PostgreSQL já existentes nem configura IIS, DNS, NAT ou firewall automaticamente.
