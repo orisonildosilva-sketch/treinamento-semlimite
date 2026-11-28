@@ -59,3 +59,19 @@ CORREÇÃO R6.1
 - Corrigido o fechamento de scripts dentro dos documentos de impressão (proposta e certificado), evitando que o navegador interrompa o JavaScript principal.
 - Corrigido o indicador duplicado da etapa 3 no fluxo comercial.
 - Cache do service worker atualizado.
+
+
+CORREÇÃO R6.2 — RECUPERAÇÃO DE SENHA
+- Corrige o retorno do link de recuperação do Supabase.
+- Quando o Supabase envia o evento PASSWORD_RECOVERY, a Academia mostra um formulário específico para nova senha e confirmação.
+- A nova senha é salva por supabase.auth.updateUser({ password }).
+- Após salvar, a sessão é encerrada e o usuário retorna à tela de login para entrar com a nova senha.
+- Requisito: o link de recuperação precisa ser novo e válido. Links antigos ou já utilizados podem expirar.
+
+PUBLICAÇÃO R6.2
+1. Faça backup do repositório atual.
+2. Publique os arquivos desta atualização no GitHub Pages, preservando o config.js existente.
+3. No Supabase Authentication > URL Configuration, mantenha Site URL apontando para a URL publicada da Academia e Redirect URLs autorizando a URL do GitHub Pages.
+4. Solicite um NOVO e-mail de recuperação depois da publicação. Não reutilize o link antigo.
+5. Abra o link no mesmo navegador em que a Academia está publicada. Deve aparecer a tela “Crie sua nova senha”.
+6. Se o link abrir a tela de login comum, envie a URL que aparece na barra do navegador (apague qualquer token longo antes de compartilhar) e uma captura da tela. Nunca compartilhe access_token, refresh_token ou senha.
