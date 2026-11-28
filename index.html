@@ -66,7 +66,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 <header><div class="brand row" style="gap:12px"><img src="logo-sem-limite.png" alt="Sem Limite Telecom" style="width:64px;height:48px;object-fit:contain;background:white;border-radius:8px;padding:3px"><span>SEM LIMITE <span style="color:#ffae54">TELECOM</span><small>ACADEMIA COMERCIAL</small></span></div><div id="userbar" class="row"></div></header>
 <main>
 <section id="login" class="hero">
-<span class="tag">ACESSO PROTEGIDO · VERSÃO 2026.11.28-R6</span><h1>Academia Comercial Sem Limite</h1>
+<span class="tag">ACESSO PROTEGIDO · VERSÃO 2026.11.28-R6.1</span><h1>Academia Comercial Sem Limite</h1>
 <p class="muted">Entre com seu e-mail e senha individuais.</p>
 <form onsubmit="enter(event)" style="max-width:520px">
 <label for="login-email">E-mail</label><input id="login-email" type="email" autocomplete="username" required maxlength="120" placeholder="seu.email@empresa.com.br">
@@ -91,7 +91,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
  <div class="proposal-flow">
   <article class="proposal-card"><span class="step-number">1</span><div><b>Negociar</b><small>Alinhar preço, velocidade, SLA e condições.</small></div></article>
   <article class="proposal-card"><span class="step-number">2</span><div><b>Assinar proposta</b><small>Formalizar o aceite comercial do cliente.</small></div></article>
-  <article class="proposal-card"><span class="step-number">3</span><div><span class="step-number">3</span><b>Viabilidade</b><small>Validar endereço, rede e condições técnicas.</small></div></article>
+  <article class="proposal-card"><span class="step-number">3</span><div><b>Viabilidade</b><small>Validar endereço, rede e condições técnicas.</small></div></article>
   <article class="proposal-card"><span class="step-number">4</span><div><b>Contrato</b><small>Preparar e coletar as assinaturas contratuais.</small></div></article>
   <article class="proposal-card"><span class="step-number">5</span><div><b>Instalar o link</b><small>Agendar, ativar e validar a entrega do serviço.</small></div></article>
  </div>
@@ -123,6 +123,26 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 </section>
 
 </div>
+<section id="leads-view" class="proposal-panel">
+ <div class="row between">
+  <div><span class="tag">CRM COMERCIAL</span><h2 style="margin:8px 0 4px">Gestão de Leads</h2><p class="muted" style="margin:0">Acompanhe oportunidades até a instalação do Link Dedicado.</p></div>
+  <button class="orange" type="button" onclick="toggleLeadForm()">＋ Novo lead</button>
+ </div>
+ <div class="grid" id="lead-metrics" style="margin:16px 0"></div>
+ <form id="lead-form" class="grid hidden" onsubmit="saveLead(event)" style="margin:16px 0">
+  <div><label>Nome do contato *</label><input id="lead-name" required maxlength="120" placeholder="Nome do responsável"></div>
+  <div><label>Empresa *</label><input id="lead-company" required maxlength="140" placeholder="Razão social / empresa"></div>
+  <div><label>Telefone / WhatsApp *</label><input id="lead-phone" required maxlength="40" placeholder="(11) 99999-9999"></div>
+  <div><label>E-mail</label><input id="lead-email" type="email" maxlength="120" placeholder="contato@empresa.com.br"></div>
+  <div><label>Cidade / endereço</label><input id="lead-location" maxlength="180" placeholder="Cidade e endereço para viabilidade"></div>
+  <div><label>Interesse / velocidade</label><input id="lead-service" maxlength="100" placeholder="Ex.: Link dedicado 500 Mbps"></div>
+  <div><label>Etapa inicial</label><select id="lead-status"><option value="lead">Lead</option><option value="qualified">Qualificado</option><option value="finalized">Finalizado</option><option value="installed">Instalado</option></select></div>
+  <div style="grid-column:1/-1"><label>Observações</label><textarea id="lead-notes" rows="2" maxlength="600" placeholder="Necessidade, orçamento, próximo contato..."></textarea></div>
+  <div class="row" style="grid-column:1/-1"><button type="submit" class="orange">Salvar lead</button><button type="button" class="secondary" onclick="toggleLeadForm()">Cancelar</button></div>
+ </form>
+ <div id="leads-message" class="notice hidden" aria-live="polite"></div>
+ <div class="lead-board" id="lead-board"></div>
+</section>
 <div id="admin-view" class="hidden">
 <h2>Painel do gestor</h2>
 <div class="card" style="margin:16px 0">
@@ -255,7 +275,7 @@ function createCommercialProposal(e){
  <div class="signatures"><div class="line">CLIENTE / RESPONSÁVEL</div><div class="line">SEM LIMITE TELECOM</div></div>
  <footer class="footer"><div><b>SEM LIMITE TELECOM</b><br>Comercial • Link Dedicado Empresarial</div><div><b>WhatsApp:</b> ${safe(fields.whatsapp)}<br><b>E-mail:</b> ${safe(fields.email)}</div></footer>
  </section>
- <script>window.addEventListener('load',()=>setTimeout(()=>window.print(),700));</script></body></html>`);
+ <script>window.addEventListener('load',()=>setTimeout(()=>window.print(),700));<\/script></body></html>`);
  w.document.close();
 }
 
@@ -360,7 +380,7 @@ function generateCertificate(){
  <div class="course">ESPECIALISTA EM VENDAS DE <span>LINK DEDICADO</span></div>
  <div class="meta">Carga horária: <b>12 horas</b> &nbsp; | &nbsp; Média final: <b>${average}%</b> &nbsp; | &nbsp; Resultado: <b>APROVADO</b></div>
  <div class="foot"><div class="sig">Diretoria Comercial<br><b>Sem Limite Telecom</b></div><div class="seal">CÓDIGO DE EMISSÃO: ${code}<br>DATA DE CONCLUSÃO: ${date}<br>Certificação interna de capacitação</div><div class="sig">Coordenação de Treinamento<br><b>Academia Sem Limite</b></div></div>
- </main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500));</script></body></html>`);
+ </main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500));<\/script></body></html>`);
  w.document.close();
 }
 

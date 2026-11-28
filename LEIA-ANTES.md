@@ -1,4 +1,4 @@
-ACADEMIA COMERCIAL SEM LIMITE — ATUALIZAÇÃO 2026.11.28-R6
+ACADEMIA COMERCIAL SEM LIMITE — ATUALIZAÇÃO 2026.11.28-R6.1
 
 O QUE ESTA ATUALIZAÇÃO ADICIONA
 - Marca Sem Limite Telecom no cabeçalho.
@@ -7,7 +7,7 @@ O QUE ESTA ATUALIZAÇÃO ADICIONA
 - Liberação do botão “Gerar certificado PDF” somente após nota mínima de 80% em cada módulo.
 - Certificado individual com nome do colaborador, média final, data e código de emissão.
 - Formulário para preencher e gerar a proposta comercial oficial em PDF/ impressão, com dados do cliente, velocidade, mensalidade, instalação, prazo, validade, data, observações e contatos comerciais.\n- Documento gerado em duas páginas, seguindo a estrutura do modelo fornecido: dados do cliente, resumo, características, condições, aprovação e assinaturas.\n- Fluxo visual da proposta comercial em cinco etapas: negociar, assinar proposta, viabilidade, contrato e instalar o link.\n- Sexto módulo de treinamento dedicado ao fluxo da proposta comercial.\n- Layout de impressão em A4 paisagem; na janela de impressão, escolha “Salvar como PDF”.
-- Cache atualizado para R6.
+- Cache atualizado para R6.1.
 
 IMPORTANTE — ORDEM DE ATUALIZAÇÃO
 1. Faça backup do repositório GitHub antes de substituir arquivos.
@@ -36,7 +36,7 @@ SEGURANÇA
 
 NOTA: a proposta é gerada no navegador para impressão/salvar como PDF. Esta versão não armazena propostas no banco Supabase nem coleta assinatura eletrônica digital.
 
-MÓDULO CRM DE LEADS — R6
+MÓDULO CRM DE LEADS — R6.1
 - Cadastro de lead com contato, empresa, telefone, e-mail, localidade, interesse e observações.
 - Quadro com quatro etapas: Leads, Qualificado, Finalizado e Instalado.
 - Indicadores de quantidade por etapa.
@@ -48,8 +48,14 @@ INSTALAÇÃO DO CRM
 1. Faça backup do repositório.
 2. No Supabase SQL Editor, execute UMA vez:
    supabase/migrations/20261128_crm_leads_r6.sql
-3. Publique os arquivos da pasta R6 na raiz do GitHub, substituindo os arquivos correspondentes.
+3. Publique os arquivos da pasta R6.1 na raiz do GitHub, substituindo os arquivos correspondentes.
 4. Preserve config.js e não execute novamente schema.sql nem migrações antigas.
 5. Após a publicação, entre na Academia e teste o cadastro de um lead.
 
 Atenção: o CRM registra e acompanha leads; não envia mensagens WhatsApp automaticamente nesta versão.
+
+CORREÇÃO R6.1
+- Corrigida a posição do painel CRM: agora existe no HTML e fica disponível após o login para vendedores e administradores.
+- Corrigido o fechamento de scripts dentro dos documentos de impressão (proposta e certificado), evitando que o navegador interrompa o JavaScript principal.
+- Corrigido o indicador duplicado da etapa 3 no fluxo comercial.
+- Cache do service worker atualizado.
