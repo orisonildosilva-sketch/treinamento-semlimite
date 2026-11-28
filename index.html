@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#103b70"><meta name="description" content="Treinamento comercial Sem Limite Telecom"><meta name="application-name" content="Academia Sem Limite"><meta name="academia-version" content="2026.11.28-r2"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Academia SL"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#103b70"><meta name="description" content="Treinamento comercial Sem Limite Telecom"><meta name="application-name" content="Academia Sem Limite"><meta name="academia-version" content="2026.11.28-r6"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Academia SL"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <title>Academia Comercial | Sem Limite Telecom</title>
 <style>
 :root{--navy:#103b70;--blue:#1769aa;--orange:#f28c28;--bg:#f3f6fa;--ink:#172536;--muted:#64748b;--line:#e2e8f0}
@@ -17,7 +17,34 @@ input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-ra
 .option{display:block;border:1px solid var(--line);padding:11px;border-radius:9px;margin:8px 0;font-weight:400;cursor:pointer}.option input{width:auto;margin:0 8px 0 0}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:11px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:12px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
-@media(max-width:600px){header{align-items:flex-start;flex-direction:column}h1{font-size:23px}.hero{padding:20px}}
+.brand img{flex:0 0 auto}.certificate-ready{border:1px solid #f2b544;background:#fff8e8;padding:12px;border-radius:10px}
+
+
+.lead-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.lead-column{background:#f4f7fb;border:1px solid #dce5ef;border-radius:13px;padding:11px;min-height:180px}
+.lead-column h3{display:flex;justify-content:space-between;align-items:center;color:#103b70;font-size:14px}
+.lead-count{background:#e2ebf6;border-radius:20px;padding:2px 8px}
+.lead-card{background:#fff;border:1px solid #dce5ef;border-radius:10px;padding:12px;margin:9px 0;box-shadow:0 2px 8px #16324f0a}
+.lead-card b{color:#103b70}.lead-card p{margin:5px 0;color:#64748b;font-size:13px;overflow-wrap:anywhere}
+.lead-card select{margin:7px 0 0;padding:8px;font-size:13px}
+.lead-actions{display:flex;gap:6px;flex-wrap:wrap}.lead-actions button{font-size:12px;padding:7px 9px}
+@media(max-width:900px){.lead-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lead-board{grid-template-columns:1fr}.lead-column{min-height:80px}}
+.proposal-panel .grid{margin-top:16px}
+.proposal-panel textarea{resize:vertical}
+.proposal-panel input:focus,.proposal-panel textarea:focus{outline:2px solid #9cc7ef;border-color:#1769aa}
+.proposal-panel .row button{margin-top:4px}
+.proposal-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin:22px 0;box-shadow:0 3px 14px #16324f08}
+.proposal-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:18px 0}
+.proposal-card{position:relative;display:flex;align-items:flex-start;gap:10px;min-height:138px;padding:14px 11px;border:1px solid #d7e2ef;border-radius:13px;background:linear-gradient(180deg,#fff,#f5f9fd)}
+.step-number{flex:0 0 34px;width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:linear-gradient(135deg,#0875c9,#103b70);color:#fff;font-weight:800;font-size:16px;box-shadow:0 3px 8px #103b7030}
+.proposal-card b{display:block;color:#103b70;font-size:14px;margin:3px 0 7px}
+.proposal-card small{display:block;color:#64748b;line-height:1.4}
+.proposal-step{display:flex;gap:13px;padding:14px 12px;border:1px solid var(--line);border-radius:12px;margin:9px 0;background:#fff}
+.proposal-step b{color:#103b70;letter-spacing:.3px}.proposal-step p{margin:4px 0 0;color:#526174}
+@media(max-width:900px){.proposal-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.proposal-panel{padding:15px}.proposal-flow{grid-template-columns:1fr}.proposal-card{min-height:0;align-items:center}.proposal-card small{font-size:13px}}
+\n@media(max-width:600px){header{align-items:flex-start;flex-direction:column}h1{font-size:23px}.hero{padding:20px}}
 
 @media(max-width:600px){
  body{font-size:16px;padding-bottom:env(safe-area-inset-bottom)}
@@ -36,10 +63,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script>
 </head>
 <body>
-<header><div class="brand">SEM LIMITE <span style="color:#ffae54">TELECOM</span><small>ACADEMIA COMERCIAL</small></div><div id="userbar" class="row"></div></header>
+<header><div class="brand row" style="gap:12px"><img src="logo-sem-limite.png" alt="Sem Limite Telecom" style="width:64px;height:48px;object-fit:contain;background:white;border-radius:8px;padding:3px"><span>SEM LIMITE <span style="color:#ffae54">TELECOM</span><small>ACADEMIA COMERCIAL</small></span></div><div id="userbar" class="row"></div></header>
 <main>
 <section id="login" class="hero">
-<span class="tag">ACESSO PROTEGIDO · VERSÃO 2026.11.28-R2</span><h1>Academia Comercial Sem Limite</h1>
+<span class="tag">ACESSO PROTEGIDO · VERSÃO 2026.11.28-R6</span><h1>Academia Comercial Sem Limite</h1>
 <p class="muted">Entre com seu e-mail e senha individuais.</p>
 <form onsubmit="enter(event)" style="max-width:520px">
 <label for="login-email">E-mail</label><input id="login-email" type="email" autocomplete="username" required maxlength="120" placeholder="seu.email@empresa.com.br">
@@ -56,9 +83,45 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:30px}
 <div class="grid" style="margin-bottom:18px">
 <div class="card"><div class="muted">Seu progresso</div><div class="metric" id="progress">0%</div><div class="bar"><span id="progressbar" style="width:0%"></span></div></div>
 <div class="card"><div class="muted">Média das avaliações</div><div class="metric" id="average">—</div><div class="muted">Aprovação por módulo: 80%</div></div>
-<div class="card"><div class="muted">Certificação</div><div class="metric" id="cert">Em curso</div><div class="muted">Conclua os 5 módulos.</div></div>
+<div class="card"><div class="muted">Certificação</div><div class="metric" id="cert">Em curso</div><div class="muted">Aprovação mínima de 80% nos 6 módulos.</div><div id="certificate-action" class="hidden" style="margin-top:12px"><button class="orange" onclick="generateCertificate()">Gerar certificado PDF</button></div></div>
 </div>
-<h2>Trilha de aprendizagem</h2><div id="modules"></div>
+<h2>Especialista em Vendas de Link Dedicado</h2><p class="muted">Trilha de formação comercial • Carga horária: 12 horas • Aprovação mínima: 80% por módulo</p><div id="modules"></div>
+<section class="proposal-panel">
+ <div class="proposal-heading"><div><span class="tag">PROCESSO COMERCIAL</span><h2 style="margin:8px 0 4px">Proposta Comercial — Link Dedicado</h2><p class="muted" style="margin:0">Acompanhe as cinco etapas, do primeiro acordo à ativação.</p></div></div>
+ <div class="proposal-flow">
+  <article class="proposal-card"><span class="step-number">1</span><div><b>Negociar</b><small>Alinhar preço, velocidade, SLA e condições.</small></div></article>
+  <article class="proposal-card"><span class="step-number">2</span><div><b>Assinar proposta</b><small>Formalizar o aceite comercial do cliente.</small></div></article>
+  <article class="proposal-card"><span class="step-number">3</span><div><span class="step-number">3</span><b>Viabilidade</b><small>Validar endereço, rede e condições técnicas.</small></div></article>
+  <article class="proposal-card"><span class="step-number">4</span><div><b>Contrato</b><small>Preparar e coletar as assinaturas contratuais.</small></div></article>
+  <article class="proposal-card"><span class="step-number">5</span><div><b>Instalar o link</b><small>Agendar, ativar e validar a entrega do serviço.</small></div></article>
+ </div>
+ <div class="notice">Siga a sequência e mantenha o cliente atualizado. A instalação depende da viabilidade técnica e do agendamento.</div>
+</section>
+
+<section class="proposal-panel" id="proposal-builder">
+ <div class="row between">
+  <div><span class="tag">FERRAMENTA COMERCIAL</span><h2 style="margin:8px 0 4px">Gerar proposta comercial</h2><p class="muted" style="margin:0">Preencha os dados e gere o documento no padrão oficial Sem Limite Telecom.</p></div>
+  <button class="orange" type="button" onclick="toggleProposalForm()">＋ Criar proposta</button>
+ </div>
+ <form id="proposal-form" class="grid hidden" onsubmit="createCommercialProposal(event)" style="margin-top:18px">
+  <div><label>Empresa / Razão social *</label><input id="p-company" required maxlength="140"></div>
+  <div><label>CNPJ</label><input id="p-cnpj" maxlength="24" placeholder="00.000.000/0000-00"></div>
+  <div><label>Responsável *</label><input id="p-contact" required maxlength="120"></div>
+  <div><label>Endereço de instalação *</label><input id="p-address" required maxlength="220"></div>
+  <div><label>Velocidade contratada (Mbps) *</label><input id="p-speed" required maxlength="30" placeholder="Ex.: 500"></div>
+  <div><label>Mensalidade (R$) *</label><input id="p-monthly" required maxlength="30" placeholder="Ex.: 750,00"></div>
+  <div><label>Instalação (R$)</label><input id="p-install" maxlength="30" placeholder="Ex.: Isenta ou 500,00"></div>
+  <div><label>Prazo de contrato (meses)</label><input id="p-term" maxlength="20" placeholder="Ex.: 12"></div>
+  <div><label>Validade da proposta (dias)</label><input id="p-validity" maxlength="20" placeholder="Ex.: 15"></div>
+  <div><label>Data da proposta</label><input id="p-date" type="date"></div>
+  <div><label>WhatsApp comercial</label><input id="p-whatsapp" maxlength="40"></div>
+  <div><label>E-mail comercial</label><input id="p-email" type="email" maxlength="120"></div>
+  <div style="grid-column:1/-1"><label>Observações adicionais (opcional)</label><textarea id="p-notes" rows="3" maxlength="600" placeholder="Condições específicas negociadas com o cliente"></textarea></div>
+  <div class="row" style="grid-column:1/-1"><button type="submit" class="orange">Gerar proposta para imprimir / salvar PDF</button><button type="button" class="secondary" onclick="toggleProposalForm()">Cancelar</button></div>
+ </form>
+ <div class="muted" style="font-size:12px;margin-top:10px">A proposta será aberta em uma nova janela para impressão ou salvamento em PDF. Confira os dados antes de enviar ao cliente.</div>
+</section>
+
 </div>
 <div id="admin-view" class="hidden">
 <h2>Painel do gestor</h2>
@@ -94,6 +157,21 @@ const modules=[
 {title:"SLA, suporte e prazo de reparo",sub:"Explique compromissos de serviço com clareza.",content:`<h3>SLA</h3><p>Service Level Agreement é o Acordo de Nível de Serviço. O contrato pode estabelecer metas de disponibilidade, canais e horários de atendimento, prioridades e prazos.</p><h3>MTR / prazo de reparo</h3><p>O prazo de reparo é o período previsto para restabelecer o serviço, conforme definição contratual. Não confunda prazo de resposta, início do atendimento e reparo concluído.</p><div class="notice"><b>Regra comercial:</b> nunca prometa “reparo em 4 horas” ou disponibilidade de 99,9% sem confirmar que esses indicadores constam da oferta e do contrato aplicável.</div>`,qs:[["O que é SLA?",["Acordo de Nível de Serviço","Endereço IP","Tipo de cabo"]],["Prazo de resposta e prazo de reparo são:",["Sempre a mesma coisa","Indicadores diferentes que devem ser definidos","Uma velocidade"]],["Se perguntarem sobre SLA de 4 horas, a vendedora deve:",["Confirmar a condição da oferta/contrato antes de afirmar","Garantir verbalmente","Ignorar a pergunta"]]]},
 {title:"Abordagem telefônica e objeções",sub:"Conduza a conversa, descubra a necessidade e gere interesse.",content:`<h3>Abertura sugerida</h3><p>“Boa tarde! Meu nome é [nome], falo da Sem Limite Telecom. Nós oferecemos soluções de conectividade dedicada para empresas. Quem é a pessoa responsável por internet ou infraestrutura de TI?”</p><h3>Perguntas de descoberta</h3><ul><li>Qual é a atividade da empresa?</li><li>Quantos usuários ou unidades utilizam a conexão?</li><li>Usam sistemas em nuvem, VPN, câmeras ou telefonia IP?</li><li>Qual velocidade possuem hoje? Há instabilidade ou lentidão?</li><li>Precisam de IP público ou SLA específico?</li></ul><h3>Objeção: “Já tenho internet”</h3><p>“Perfeito. Muitas empresas já possuem conexão. Posso entender se ela atende bem às necessidades de operação e avaliar se uma solução dedicada faria sentido como principal ou contingência?”</p>`,qs:[["Qual é o objetivo das perguntas de descoberta?",["Entender a necessidade da empresa","Fazer a ligação durar mais","Evitar registrar informações"]],["O cliente diz que já tem internet. Qual a melhor resposta?",["Dizer que a outra empresa é ruim","Entender se o serviço atual atende e explorar necessidades","Encerrar imediatamente"]],["A vendedora não sabe responder uma pergunta técnica. Deve:",["Inventar uma resposta","Registrar a dúvida e consultar a equipe técnica","Prometer que tudo é possível"]]]},
 {title:"Qualificação e fechamento",sub:"Registre dados completos e encaminhe a oportunidade.",content:`<h3>Dados para proposta</h3><ul><li>Razão social e CNPJ.</li><li>Nome e contato do responsável.</li><li>Endereço completo e CEP de instalação.</li><li>Velocidade desejada e uso da conexão.</li><li>Necessidade de IP público e quantidade estimada.</li><li>SLA ou prazo de reparo solicitado.</li><li>Prazo desejado para instalação.</li></ul><h3>Fechamento sugerido</h3><p>“Com essas informações, vamos verificar a viabilidade técnica e preparar uma proposta adequada. Qual é o melhor e-mail ou WhatsApp para encaminharmos?”</p><div class="notice">A proposta depende de análise de viabilidade, validação técnica e condições comerciais vigentes.</div>`,qs:[["Qual dado é indispensável para avaliar a instalação?",["Endereço completo do local","Cor favorita do cliente","Marca do celular"]],["A vendedora deve confirmar a instalação antes da viabilidade?",["Sim, sempre","Não. Deve encaminhar para análise","Pode escolher uma data por conta própria"]],["O que fazer após enviar a proposta?",["Acompanhar o cliente e registrar o retorno","Apagar o contato","Esperar sem acompanhamento"]]]}
+,
+{title:"Proposta Comercial: da negociação à instalação",sub:"Domine as cinco etapas do processo comercial de Link Dedicado.",content:`<h3>Fluxo da proposta comercial</h3><p>Após identificar a necessidade do cliente, conduza a oportunidade pelas cinco etapas abaixo, registrando cada avanço no acompanhamento comercial.</p>
+<div class="proposal-steps">
+ <article class="proposal-step"><span class="step-number">1</span><div><b>NEGOCIAR</b><p>Alinhar velocidade, valores, prazo, SLA, IPs, condições de pagamento e necessidades do cliente. Confirmar quem decide e registrar os pontos negociados.</p></div></article>
+ <article class="proposal-step"><span class="step-number">2</span><div><b>ASSINAR PROPOSTA</b><p>Enviar a proposta comercial final para conferência e assinatura do responsável. Guardar a versão aprovada e registrar a data do aceite.</p></div></article>
+ <article class="proposal-step"><span class="step-number">3</span><div><b>VIABILIDADE</b><p>Encaminhar o endereço e os requisitos para análise técnica. A equipe confirma disponibilidade de rede, rota, infraestrutura, prazo e eventuais custos.</p></div></article>
+ <article class="proposal-step"><span class="step-number">4</span><div><b>CONTRATO</b><p>Com a viabilidade aprovada, preparar o contrato com os dados corretos, condições comerciais, SLA e responsabilidades. Coletar as assinaturas necessárias.</p></div></article>
+ <article class="proposal-step"><span class="step-number">5</span><div><b>INSTALAR O LINK</b><p>Agendar a implantação com a equipe técnica, acompanhar a instalação, validar a ativação e confirmar a entrega do serviço ao cliente.</p></div></article>
+</div>
+<div class="notice"><b>Regra importante:</b> não prometa data de instalação antes da confirmação da viabilidade e do agendamento técnico. Mantenha o cliente informado em cada etapa.</div>`,qs:[
+["Qual é a primeira etapa do fluxo comercial?",["Negociar","Instalar o link","Encerrar o atendimento"]],
+["Depois de negociar as condições, qual é a próxima etapa?",["Instalar o link imediatamente","Assinar a proposta comercial","Cancelar a oportunidade"]],
+["Após a proposta assinada, qual etapa vem no fluxo definido?",["Análise de viabilidade","Emitir certificado do vendedor","Instalação sem análise"]]
+]}
+
 ];
 
 let sb=null,currentUser=null,currentModule=0,studentsCache=[],resultsCache={};
@@ -106,17 +184,186 @@ async function loadStudentData(){const r=await sb.from('results').select('user_i
 async function enter(e){
  e.preventDefault();if(!sb){const ebox=document.getElementById('login-error');ebox.textContent='A conexão ainda não foi inicializada. Atualize a página; se continuar, confira config.js e a conexão com Supabase.';ebox.classList.remove('hidden');return;}const button=document.getElementById('login-button'),err=document.getElementById('login-error');err.classList.add('hidden');button.disabled=true;button.textContent='Verificando...';
  try{const {data,error}=await sb.auth.signInWithPassword({email:document.getElementById('login-email').value.trim(),password:document.getElementById('login-password').value});if(error)throw error;const {data:p,error:pe}=await sb.from('profiles').select('id,full_name,email,role,active').eq('id',data.user.id).single();if(pe)throw pe;if(!p.active){await sb.auth.signOut();throw new Error('Conta desativada. Procure o administrador.')}currentUser={id:p.id,name:p.full_name,email:p.email,role:p.role};
- document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('userbar').innerHTML=`<span>${esc(p.full_name)} · ${p.role==='admin'?'Administrador':'Vendedor(a)'}</span>`;document.getElementById('role-tag').textContent=p.role==='admin'?'ÁREA DO ADMINISTRADOR':'ÁREA DA VENDEDORA';document.getElementById('welcome').textContent=p.role==='admin'?'Painel de acompanhamento':'Olá, '+p.full_name+'!';document.getElementById('intro').textContent=p.role==='admin'?'Gerencie contas e acompanhe o desempenho da equipe.':'Continue sua trilha de aprendizagem.';document.getElementById('student-view').classList.toggle('hidden',p.role==='admin');document.getElementById('admin-view').classList.toggle('hidden',p.role!=='admin');if(p.role==='admin'){await loadAdminData();renderAdmin()}else{await loadStudentData();renderStudent()}
+ document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('userbar').innerHTML=`<span>${esc(p.full_name)} · ${p.role==='admin'?'Administrador':'Vendedor(a)'}</span>`;document.getElementById('role-tag').textContent=p.role==='admin'?'ÁREA DO ADMINISTRADOR':'ÁREA DA VENDEDORA';document.getElementById('welcome').textContent=p.role==='admin'?'Painel de acompanhamento':'Olá, '+p.full_name+'!';document.getElementById('intro').textContent=p.role==='admin'?'Gerencie contas e acompanhe o desempenho da equipe.':'Continue sua trilha de aprendizagem.';document.getElementById('student-view').classList.toggle('hidden',p.role==='admin');document.getElementById('admin-view').classList.toggle('hidden',p.role!=='admin');if(p.role==='admin'){await loadAdminData();renderAdmin()}else{await loadStudentData();renderStudent()}try{await loadLeads()}catch(le){leadMessage('O módulo de leads precisa da migração R6 no Supabase: '+(le.message||'tabela indisponível'),true)}
  }catch(error){err.textContent=error.message||'Falha no acesso.';err.classList.remove('hidden')}finally{button.disabled=false;button.textContent='Entrar na Academia'}
 }
 async function logout(){await sb.auth.signOut();currentUser=null;studentsCache=[];resultsCache={};document.getElementById('app').classList.add('hidden');document.getElementById('lesson-view').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('userbar').innerHTML='';document.getElementById('login-password').value=''}
 async function addStudent(e){e.preventDefault();const msg=document.getElementById('student-form-message');msg.textContent='Criando conta...';const payload={name:document.getElementById('new-student-name').value.trim(),email:document.getElementById('new-student-email').value.trim(),phone:document.getElementById('new-student-phone').value.trim(),password:document.getElementById('new-student-password').value};try{const {data,error}=await sb.functions.invoke('admin-create-user',{body:payload});if(error)throw error;if(data?.error)throw new Error(data.error);document.getElementById('student-form').reset();await loadAdminData();renderAdmin();msg.textContent='Vendedora cadastrada. Entregue a senha inicial por canal seguro.'}catch(error){msg.textContent=error.message||'Não foi possível criar a conta.'}}
 async function removeStudent(id){if(!confirm('Desativar esta conta? O histórico de provas será mantido.'))return;const {error}=await sb.from('profiles').update({active:false}).eq('id',id).eq('role','student');if(error){alert(error.message);return}await loadAdminData();renderAdmin()}
-function renderStudent(){let r=userRecord(currentUser.email),passed=modules.filter((m,i)=>r[i]?.passed).length,vals=Object.values(r),avg=vals.length?Math.round(vals.reduce((s,x)=>s+x.score,0)/vals.length):null;document.getElementById('progress').textContent=Math.round(passed/modules.length*100)+'%';document.getElementById('progressbar').style.width=(passed/modules.length*100)+'%';document.getElementById('average').textContent=avg===null?'—':avg+'%';document.getElementById('cert').textContent=passed===5?'Concluído':'Em curso';document.getElementById('modules').innerHTML=modules.map((m,i)=>`<div class="lesson row between"><div><b>${i+1}. ${m.title}</b><p class="muted">${m.sub}</p><small>${r[i]?.passed?'✓ Aprovada • '+r[i].score+'%':r[i]?'Última nota: '+r[i].score+'% • Refaça para aprovar':'Ainda não concluída'}</small></div><button onclick="openModule(${i})">${r[i]?.passed?'Revisar':r[i]?'Tentar novamente':'Iniciar aula'}</button></div>`).join('')}
-function openModule(i){currentModule=i;let m=modules[i];document.getElementById('app').classList.add('hidden');document.getElementById('lesson-view').classList.remove('hidden');document.getElementById('lesson-number').textContent='MÓDULO '+(i+1)+' DE 5';document.getElementById('lesson-title').textContent=m.title;document.getElementById('lesson-sub').textContent=m.sub;document.getElementById('lesson-content').innerHTML=m.content;document.getElementById('questions').innerHTML=m.qs.map((q,j)=>`<div style="margin:18px 0"><b>${j+1}. ${q[0]}</b>${q[1].map((a,k)=>`<label class="option"><input type="radio" name="q${j}" value="${k}" required>${a}</label>`).join('')}</div>`).join('');document.getElementById('result').innerHTML=''}
+function renderStudent(){let r=userRecord(currentUser.email),passed=modules.filter((m,i)=>r[i]?.passed).length,vals=Object.values(r),avg=vals.length?Math.round(vals.reduce((s,x)=>s+x.score,0)/vals.length):null;document.getElementById('progress').textContent=Math.round(passed/modules.length*100)+'%';document.getElementById('progressbar').style.width=(passed/modules.length*100)+'%';document.getElementById('average').textContent=avg===null?'—':avg+'%';document.getElementById('cert').textContent=passed===modules.length?'Concluído':'Em curso';document.getElementById('certificate-action').classList.toggle('hidden',passed!==modules.length);document.getElementById('modules').innerHTML=modules.map((m,i)=>`<div class="lesson row between"><div><b>${i+1}. ${m.title}</b><p class="muted">${m.sub}</p><small>${r[i]?.passed?'✓ Aprovada • '+r[i].score+'%':r[i]?'Última nota: '+r[i].score+'% • Refaça para aprovar':'Ainda não concluída'}</small></div><button onclick="openModule(${i})">${r[i]?.passed?'Revisar':r[i]?'Tentar novamente':'Iniciar aula'}</button></div>`).join('')}
+function openModule(i){currentModule=i;let m=modules[i];document.getElementById('app').classList.add('hidden');document.getElementById('lesson-view').classList.remove('hidden');document.getElementById('lesson-number').textContent='MÓDULO '+(i+1)+' DE '+modules.length;document.getElementById('lesson-title').textContent=m.title;document.getElementById('lesson-sub').textContent=m.sub;document.getElementById('lesson-content').innerHTML=m.content;document.getElementById('questions').innerHTML=m.qs.map((q,j)=>`<div style="margin:18px 0"><b>${j+1}. ${q[0]}</b>${q[1].map((a,k)=>`<label class="option"><input type="radio" name="q${j}" value="${k}" required>${a}</label>`).join('')}</div>`).join('');document.getElementById('result').innerHTML=''}
 function back(){document.getElementById('lesson-view').classList.add('hidden');document.getElementById('app').classList.remove('hidden');renderStudent()}
 async function grade(e){e.preventDefault();let m=modules[currentModule],answers=m.qs.map((q,j)=>{let v=document.querySelector(`input[name="q${j}"]:checked`);return v?Number(v.value):-1});const btn=document.querySelector('#quiz button[type="submit"]');btn.disabled=true;try{const {data,error}=await sb.rpc('grade_quiz',{p_module_index:currentModule,p_answers:answers});if(error)throw error;const result=data;await loadStudentData();document.getElementById('result').innerHTML=`<div class="notice"><b>${result.passed?'Módulo aprovado!':'Ainda não atingiu a nota mínima.'}</b><br>Sua nota: ${result.score}%. Tentativa: ${result.attempt}. ${result.passed?'Você pode avançar para o próximo módulo.':'Revise o conteúdo e tente novamente. É necessário atingir 80%.'}</div><button onclick="back()">Voltar à trilha</button>`}catch(error){document.getElementById('result').textContent='Não foi possível salvar sua nota: '+(error.message||'erro desconhecido')}finally{btn.disabled=false}}
-function renderAdmin(){let d=resultsCache,students=studentsCache,all=students.map(x=>({n:x.full_name,email:x.email,id:x.id,r:d[x.email]||{}})),passed=all.reduce((s,x)=>s+modules.filter((m,i)=>x.r[i]?.passed).length,0),attempted=all.reduce((s,x)=>s+Object.keys(x.r).length,0);document.getElementById('student-list').innerHTML=students.length?students.map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.email||'—')}</td><td>${esc(x.phone||'—')}</td><td><button class="secondary" onclick="removeStudent('${x.id}')">Desativar</button></td></tr>`).join(''):`<tr><td colspan="4">Nenhum cadastro.</td></tr>`;document.getElementById('admin-metrics').innerHTML=`<div class="card"><div class="muted">Alunos / vendedores ativos</div><div class="metric">${students.length}</div></div><div class="card"><div class="muted">Módulos aprovados</div><div class="metric">${passed}/${students.length*modules.length}</div></div><div class="card"><div class="muted">Módulos com avaliação</div><div class="metric">${attempted}</div></div>`;document.getElementById('admin-table').innerHTML=all.map(x=>{let p=modules.filter((m,i)=>x.r[i]?.passed).length,vals=Object.values(x.r),avg=vals.length?Math.round(vals.reduce((s,v)=>s+v.score,0)/vals.length)+'%':'—';return `<tr><td>${esc(x.n)}</td><td>${p}/5</td><td>${avg}</td><td>${p===5?'Certificada':vals.length?'Em andamento':'Não iniciou'}</td></tr>`}).join('')}
+function renderAdmin(){let d=resultsCache,students=studentsCache,all=students.map(x=>({n:x.full_name,email:x.email,id:x.id,r:d[x.email]||{}})),passed=all.reduce((s,x)=>s+modules.filter((m,i)=>x.r[i]?.passed).length,0),attempted=all.reduce((s,x)=>s+Object.keys(x.r).length,0);document.getElementById('student-list').innerHTML=students.length?students.map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(x.email||'—')}</td><td>${esc(x.phone||'—')}</td><td><button class="secondary" onclick="removeStudent('${x.id}')">Desativar</button></td></tr>`).join(''):`<tr><td colspan="4">Nenhum cadastro.</td></tr>`;document.getElementById('admin-metrics').innerHTML=`<div class="card"><div class="muted">Alunos / vendedores ativos</div><div class="metric">${students.length}</div></div><div class="card"><div class="muted">Módulos aprovados</div><div class="metric">${passed}/${students.length*modules.length}</div></div><div class="card"><div class="muted">Módulos com avaliação</div><div class="metric">${attempted}</div></div>`;document.getElementById('admin-table').innerHTML=all.map(x=>{let p=modules.filter((m,i)=>x.r[i]?.passed).length,vals=Object.values(x.r),avg=vals.length?Math.round(vals.reduce((s,v)=>s+v.score,0)/vals.length)+'%':'—';return `<tr><td>${esc(x.n)}</td><td>${p}/${modules.length}</td><td>${avg}</td><td>${p===modules.length?'Certificado liberado':vals.length?'Em andamento':'Não iniciou'}</td></tr>`}).join('')}
+
+
+function toggleProposalForm(){
+ const f=document.getElementById('proposal-form');
+ f.classList.toggle('hidden');
+ if(!f.classList.contains('hidden')&&!document.getElementById('p-date').value){
+  document.getElementById('p-date').value=new Date().toISOString().slice(0,10);
+ }
+}
+function createCommercialProposal(e){
+ e.preventDefault();
+ const val=id=>document.getElementById(id).value.trim();
+ const d=val('p-date')?new Date(val('p-date')+'T12:00:00').toLocaleDateString('pt-BR'):'';
+ const fields={
+  company:val('p-company'),cnpj:val('p-cnpj'),contact:val('p-contact'),address:val('p-address'),
+  speed:val('p-speed'),monthly:val('p-monthly'),install:val('p-install')||'A combinar',
+  term:val('p-term')||'A definir',validity:val('p-validity')||'A definir',date:d,
+  whatsapp:val('p-whatsapp'),email:val('p-email'),notes:val('p-notes')
+ };
+ const w=window.open('','_blank');
+ if(!w){alert('O navegador bloqueou a nova janela. Permita pop-ups para gerar a proposta.');return;}
+ const safe=x=>esc(x||'—');
+ const logo=new URL('./logo-sem-limite.png',location.href).href;
+ w.document.open();
+ w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Proposta Comercial - ${safe(fields.company)}</title>
+ <style>
+ @page{size:A4 portrait;margin:12mm}*{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#1c2b3d;margin:0;font-size:10.5pt}
+ .page{min-height:273mm;position:relative;page-break-after:always;padding-bottom:15mm}.page:last-child{page-break-after:auto}
+ .brand{text-align:center;margin:0 0 7mm}.brand img{width:48mm;height:30mm;object-fit:contain}.brand h1{font-size:21pt;color:#1d2e47;margin:2mm 0}.brand h2{font-size:13pt;color:#e87522;margin:0}
+ .section{background:#1d2e47;color:#fff;font-weight:bold;padding:3mm 4mm;margin:5mm 0 2mm}
+ table{width:100%;border-collapse:collapse}td{padding:2.8mm 2mm;border-bottom:1px solid #d8dee6}td:first-child{width:43%;font-weight:bold;background:#f1f3f6}
+ .value{min-height:8mm}.summary td{padding:3mm 2mm}.triple{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;background:#f1f3f6;padding:4mm;text-align:center;margin-top:3mm}.triple b{display:block;font-size:9pt}.triple span{color:#e87522;display:block;margin-top:2mm}
+ ul{padding-left:6mm;margin:3mm 0}li{margin:2mm 0}.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:2mm;background:#f1f3f6;padding:4mm;margin:4mm 0;text-align:center}.timeline b{display:block;color:#e87522;font-size:16pt}.timeline strong{display:block;font-size:9pt}.timeline small{display:block;font-size:8pt;margin-top:1mm}
+ .notes{min-height:15mm;white-space:pre-wrap}.approval{background:#fff4e9;border-left:3px solid #e87522;padding:4mm;margin:6mm 0}
+ .signatures{display:grid;grid-template-columns:1fr 1fr;gap:15mm;margin:18mm 8mm 7mm;text-align:center}.line{border-top:1px solid #333;padding-top:2mm;font-weight:bold}
+ .footer{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:1fr 1fr;color:white;font-size:9pt}.footer div{padding:4mm;background:#1d2e47}.footer div+div{background:#e87522;text-align:right}
+ .small{font-size:9pt;color:#566579}
+ @media screen{body{background:#e5eaf0;padding:10mm}.page{background:white;width:186mm;margin:0 auto 10mm;padding:12mm;box-shadow:0 3px 20px #0002}}
+ @media print{body{background:white}.page{width:auto;margin:0;box-shadow:none}}
+ </style></head><body>
+ <section class="page">
+ <header class="brand"><img src="${logo}" alt="Sem Limite Telecom"><h1>PROPOSTA COMERCIAL</h1><h2>LINK DEDICADO EMPRESARIAL</h2></header>
+ <div class="section">1. DADOS DO CLIENTE</div>
+ <table><tr><td>EMPRESA / RAZÃO SOCIAL</td><td class="value">${safe(fields.company)}</td></tr><tr><td>CNPJ</td><td>${safe(fields.cnpj)}</td></tr><tr><td>RESPONSÁVEL</td><td>${safe(fields.contact)}</td></tr><tr><td>ENDEREÇO DE INSTALAÇÃO</td><td>${safe(fields.address)}</td></tr></table>
+ <div class="section">2. RESUMO DA PROPOSTA</div>
+ <table class="summary"><tr><td>SERVIÇO</td><td>Link Dedicado em Fibra Óptica</td></tr><tr><td>VELOCIDADE CONTRATADA</td><td>${safe(fields.speed)} Mbps</td></tr><tr><td>MENSALIDADE</td><td>R$ ${safe(fields.monthly)}</td></tr><tr><td>INSTALAÇÃO</td><td>${safe(fields.install)}</td></tr></table>
+ <div class="triple"><div><b>PRAZO DE CONTRATO</b><span>${safe(fields.term)} meses</span></div><div><b>VALIDADE DA PROPOSTA</b><span>${safe(fields.validity)} dias</span></div><div><b>DATA</b><span>${safe(fields.date)}</span></div></div>
+ <div class="section">3. CARACTERÍSTICAS DO SERVIÇO</div>
+ <ul><li>Conexão dedicada em fibra óptica</li><li>Banda contratada para uso empresarial</li><li>Sujeito à viabilidade técnica no endereço informado</li><li>Instalação e ativação após aprovação da viabilidade</li></ul>
+ <div class="timeline"><div><b>01</b><strong>APROVAÇÃO</strong><small>Cliente aprova a proposta</small></div><div><b>02</b><strong>VIABILIDADE</strong><small>Análise técnica do endereço</small></div><div><b>03</b><strong>CONTRATO</strong><small>Formalização do serviço</small></div><div><b>04</b><strong>INSTALAÇÃO</strong><small>Agendamento e ativação</small></div></div>
+ <div class="section">4. CONDIÇÕES E OBSERVAÇÕES</div>
+ <ul><li>O fornecimento está condicionado à aprovação da viabilidade técnica.</li><li>Após a aprovação da viabilidade, será realizado o processo contratual e o agendamento da instalação.</li><li>Eventuais condições específicas de instalação serão informadas pela equipe comercial/técnica.</li><li>Os valores apresentados correspondem às condições desta proposta e devem ser confirmados na contratação.</li></ul>
+ <div class="notes">${safe(fields.notes===' ' ? '' : fields.notes)}</div>
+ </section>
+ <section class="page">
+ <header class="brand"><img src="${logo}" alt="Sem Limite Telecom"></header>
+ <div class="approval"><b style="color:#e87522">5. APROVAÇÃO</b><p>Declaro estar de acordo com as condições comerciais desta proposta e autorizo o prosseguimento da análise de viabilidade técnica para o endereço informado.</p></div>
+ <div class="signatures"><div class="line">CLIENTE / RESPONSÁVEL</div><div class="line">SEM LIMITE TELECOM</div></div>
+ <footer class="footer"><div><b>SEM LIMITE TELECOM</b><br>Comercial • Link Dedicado Empresarial</div><div><b>WhatsApp:</b> ${safe(fields.whatsapp)}<br><b>E-mail:</b> ${safe(fields.email)}</div></footer>
+ </section>
+ <script>window.addEventListener('load',()=>setTimeout(()=>window.print(),700));</script></body></html>`);
+ w.document.close();
+}
+
+
+let leadsCache=[];
+const leadStages=[
+ {key:'lead',label:'Leads'},
+ {key:'qualified',label:'Qualificado'},
+ {key:'finalized',label:'Finalizado'},
+ {key:'installed',label:'Instalado'}
+];
+function leadMessage(msg,isError=false){
+ const el=document.getElementById('leads-message');
+ el.textContent=msg;el.classList.remove('hidden');
+ el.style.borderLeftColor=isError?'#c0392b':'var(--blue)';
+}
+function toggleLeadForm(){document.getElementById('lead-form').classList.toggle('hidden')}
+async function loadLeads(){
+ const {data,error}=await sb.from('leads').select('*').order('created_at',{ascending:false});
+ if(error)throw error;
+ leadsCache=data||[];
+ renderLeads();
+}
+async function saveLead(e){
+ e.preventDefault();
+ const msg=document.getElementById('leads-message');msg.classList.add('hidden');
+ const payload={
+  owner_id:currentUser.id,
+  contact_name:document.getElementById('lead-name').value.trim(),
+  company:document.getElementById('lead-company').value.trim(),
+  phone:document.getElementById('lead-phone').value.trim(),
+  email:document.getElementById('lead-email').value.trim()||null,
+  location:document.getElementById('lead-location').value.trim()||null,
+  service_interest:document.getElementById('lead-service').value.trim()||null,
+  status:document.getElementById('lead-status').value,
+  notes:document.getElementById('lead-notes').value.trim()||null
+ };
+ const btn=e.submitter; if(btn)btn.disabled=true;
+ try{
+  const {error}=await sb.from('leads').insert(payload);
+  if(error)throw error;
+  document.getElementById('lead-form').reset();
+  document.getElementById('lead-form').classList.add('hidden');
+  await loadLeads();leadMessage('Lead cadastrado com sucesso.');
+ }catch(err){leadMessage('Não foi possível salvar o lead: '+(err.message||'erro desconhecido'),true)}
+ finally{if(btn)btn.disabled=false}
+}
+async function updateLeadStatus(id,status){
+ const {error}=await sb.from('leads').update({status}).eq('id',id);
+ if(error){leadMessage('Não foi possível atualizar a etapa: '+error.message,true);return}
+ await loadLeads();leadMessage('Etapa do lead atualizada.');
+}
+async function deleteLead(id){
+ if(!confirm('Deseja excluir este lead? Esta ação não pode ser desfeita.'))return;
+ const {error}=await sb.from('leads').delete().eq('id',id);
+ if(error){leadMessage('Não foi possível excluir: '+error.message,true);return}
+ await loadLeads();leadMessage('Lead excluído.');
+}
+function renderLeads(){
+ const metrics=document.getElementById('lead-metrics');
+ metrics.innerHTML=leadStages.map(s=>`<div class="card"><div class="muted">${s.label}</div><div class="metric">${leadsCache.filter(x=>x.status===s.key).length}</div></div>`).join('');
+ const board=document.getElementById('lead-board');
+ board.innerHTML=leadStages.map(stage=>{
+  const items=leadsCache.filter(x=>x.status===stage.key);
+  return `<section class="lead-column"><h3>${stage.label}<span class="lead-count">${items.length}</span></h3>${items.length?items.map(x=>`<article class="lead-card"><b>${esc(x.company)}</b><p>Contato: ${esc(x.contact_name)}<br>WhatsApp: ${esc(x.phone)}${x.email?'<br>E-mail: '+esc(x.email):''}${x.location?'<br>Local: '+esc(x.location):''}${x.service_interest?'<br>Interesse: '+esc(x.service_interest):''}</p>${x.notes?`<p>${esc(x.notes)}</p>`:''}<label>Atualizar etapa</label><select aria-label="Etapa do lead" onchange="updateLeadStatus('${x.id}',this.value)">${leadStages.map(s=>`<option value="${s.key}" ${x.status===s.key?'selected':''}>${s.label}</option>`).join('')}</select><div class="lead-actions"><button class="secondary" onclick="deleteLead('${x.id}')">Excluir</button></div></article>`).join(''):'<p class="muted">Nenhum lead nesta etapa.</p>'}</section>`;
+ }).join('');
+}
+
+function generateCertificate(){
+ const record=userRecord(currentUser.email);
+ const approved=modules.filter((m,i)=>record[i]?.passed).length;
+ if(approved!==modules.length){alert('O certificado será liberado após a aprovação nos 6 módulos, com nota mínima de 80% em cada um.');return;}
+ const scores=modules.map((m,i)=>Number(record[i].score||0));
+ const average=Math.round(scores.reduce((a,b)=>a+b,0)/scores.length);
+ const now=new Date();
+ const date=now.toLocaleDateString('pt-BR');
+ const dateCode=now.getFullYear().toString()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+ const code='SL-LD-'+currentUser.id.slice(0,8).toUpperCase()+'-'+dateCode;
+ const logo=new URL('./logo-sem-limite.png',location.href).href;
+ const w=window.open('','_blank');
+ if(!w){alert('O navegador bloqueou a janela do certificado. Permita pop-ups para este site e tente novamente.');return;}
+ w.document.open();
+ w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Certificado - ${esc(currentUser.name)}</title><style>
+ @page{size:A4 landscape;margin:0}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#102d55;background:#fff}
+ .sheet{width:297mm;height:210mm;position:relative;overflow:hidden;padding:13mm 22mm 12mm;text-align:center;border:5mm solid #0d4b86;background:linear-gradient(135deg,#fff 0%,#f7fbff 65%,#fff 100%)}
+ .topline{height:5mm;position:absolute;left:0;top:0;width:100%;background:linear-gradient(90deg,#0875c9,#f28c28)}
+ .logo{height:28mm;max-width:78mm;object-fit:contain;margin:0 auto 2mm}
+ h1{font-family:Georgia,serif;font-size:28pt;letter-spacing:2px;margin:1mm 0;color:#102d55}
+ .subtitle{display:inline-block;background:linear-gradient(90deg,#f28c28,#ffb12e);color:white;font-weight:bold;font-size:16pt;padding:2mm 12mm;margin:0 0 6mm}
+ .small{font-size:13pt;margin:2mm 0}.name{font-family:Georgia,serif;font-size:27pt;font-weight:bold;border-bottom:1px solid #8795a5;padding:1mm 4mm 2mm;display:inline-block;min-width:180mm;margin:2mm 0 3mm}
+ .course{margin:5mm auto 3mm;padding:5mm 8mm;background:#103b70;color:white;border:1.5mm solid #f2a52b;border-radius:7mm;font-size:19pt;font-weight:bold;max-width:240mm}
+ .course span{display:block;color:#ffad26;font-size:25pt;font-style:italic;margin-top:1mm}
+ .meta{font-size:12pt;margin:3mm 0}.foot{position:absolute;bottom:12mm;left:20mm;right:20mm;display:flex;justify-content:space-between;align-items:end;font-size:10pt}
+ .sig{width:70mm;border-top:1px solid #f28c28;padding-top:2mm}.seal{font-size:10pt;color:#0d4b86;font-weight:bold}
+ @media screen{body{background:#dce5ef;padding:15px}.sheet{margin:auto;box-shadow:0 5px 30px #0003}}
+ @media print{.sheet{box-shadow:none}}
+ </style></head><body><main class="sheet"><div class="topline"></div>
+ <img class="logo" src="${logo}" alt="Sem Limite Telecom">
+ <h1>CERTIFICADO</h1><div class="subtitle">DE CONCLUSÃO</div>
+ <div class="small">Certificamos que</div><div class="name">${esc(currentUser.name)}</div>
+ <div class="small">concluiu com aproveitamento o treinamento profissional interno</div>
+ <div class="course">ESPECIALISTA EM VENDAS DE <span>LINK DEDICADO</span></div>
+ <div class="meta">Carga horária: <b>12 horas</b> &nbsp; | &nbsp; Média final: <b>${average}%</b> &nbsp; | &nbsp; Resultado: <b>APROVADO</b></div>
+ <div class="foot"><div class="sig">Diretoria Comercial<br><b>Sem Limite Telecom</b></div><div class="seal">CÓDIGO DE EMISSÃO: ${code}<br>DATA DE CONCLUSÃO: ${date}<br>Certificação interna de capacitação</div><div class="sig">Coordenação de Treinamento<br><b>Academia Sem Limite</b></div></div>
+ </main><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),500));</script></body></html>`);
+ w.document.close();
+}
+
 async function init(){const box=document.getElementById('login-error');try{if(!window.supabase||!window.supabase.createClient){throw new Error('A biblioteca de conexão não carregou. Verifique sua internet ou tente atualizar a página.')}if(!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY||window.SUPABASE_URL.includes('COLE_')||window.SUPABASE_ANON_KEY.includes('COLE_')){throw new Error('O arquivo config.js ainda não contém a URL e a chave pública do seu projeto Supabase.')}sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);const {error}=await sb.auth.getSession();if(error)throw error;box.classList.add('hidden');}catch(error){box.textContent=error.message||'Não foi possível iniciar a conexão. Confira config.js e tente novamente.';box.classList.remove('hidden');}}
 window.addEventListener('DOMContentLoaded',()=>{init();});
 </script>

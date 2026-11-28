@@ -1,9 +1,9 @@
 // Academia Sem Limite — cache atualizado para evitar servir a tela antiga.
-const CACHE = 'academia-sem-limite-2026-11-28-r2';
+const CACHE = 'academia-sem-limite-2026-11-28-r6';
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll([
-    './', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'
+    './', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './logo-sem-limite.png'
   ])));
 });
 self.addEventListener('activate', event => {

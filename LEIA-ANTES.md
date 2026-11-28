@@ -1,12 +1,55 @@
-ACADEMIA COMERCIAL SEM LIMITE — ATUALIZAÇÃO 2026.11.28-R2
+ACADEMIA COMERCIAL SEM LIMITE — ATUALIZAÇÃO 2026.11.28-R6
 
-ESTA É UMA ATUALIZAÇÃO DO SITE (FRONT-END) PARA GITHUB PAGES.
+O QUE ESTA ATUALIZAÇÃO ADICIONA
+- Marca Sem Limite Telecom no cabeçalho.
+- Trilha “Especialista em Vendas de Link Dedicado” com 6 módulos.
+- Correção da contagem: o sistema passa a exigir aprovação nos 6 módulos.
+- Liberação do botão “Gerar certificado PDF” somente após nota mínima de 80% em cada módulo.
+- Certificado individual com nome do colaborador, média final, data e código de emissão.
+- Formulário para preencher e gerar a proposta comercial oficial em PDF/ impressão, com dados do cliente, velocidade, mensalidade, instalação, prazo, validade, data, observações e contatos comerciais.\n- Documento gerado em duas páginas, seguindo a estrutura do modelo fornecido: dados do cliente, resumo, características, condições, aprovação e assinaturas.\n- Fluxo visual da proposta comercial em cinco etapas: negociar, assinar proposta, viabilidade, contrato e instalar o link.\n- Sexto módulo de treinamento dedicado ao fluxo da proposta comercial.\n- Layout de impressão em A4 paisagem; na janela de impressão, escolha “Salvar como PDF”.
+- Cache atualizado para R6.
 
-IMPORTANTE:
-1. NÃO substitua nem apague o config.js que já está no seu repositório. Ele contém a URL e a chave pública do seu Supabase.
-2. NÃO execute novamente o arquivo schema.sql. O banco já foi criado e o perfil de administrador já foi confirmado.
-3. Envie para a raiz do repositório os arquivos desta pasta, substituindo index.html, sw.js, manifest.webmanifest e os ícones.
-4. Envie também a pasta supabase/functions/admin-create-user para o repositório. Ela contém o código da função de cadastro seguro de vendedores; a publicação da função e seus secrets será uma etapa separada.
-5. Não envie service_role para o GitHub ou para conversas.
+IMPORTANTE — ORDEM DE ATUALIZAÇÃO
+1. Faça backup do repositório GitHub antes de substituir arquivos.
+2. No Supabase, abra SQL Editor do projeto da Academia.
+3. Execute UMA vez o arquivo:
+   supabase/migrations/20261128_add_sixth_module_certificate.sql
+   Esta é uma migração, não é o schema inicial. Não execute schema.sql novamente.
+4. No GitHub, envie para a raiz do repositório os arquivos desta pasta, substituindo:
+   index.html, sw.js, manifest.webmanifest, icon-192.png e icon-512.png.
+   Envie também logo-sem-limite.png.
+5. Envie a pasta supabase/migrations (ou somente o arquivo SQL para manter documentado no repositório).
+6. NÃO substitua nem apague config.js. Ele contém a URL e a chave pública já configuradas.
+7. Aguarde o GitHub Pages publicar e atualize o site com Ctrl+F5.
 
-Depois do commit, aguarde o GitHub Pages publicar. Abra o site e use Ctrl+F5 para forçar a atualização. A tela de login deverá exibir a identificação VERSÃO 2026.11.28-R2.
+CERTIFICADO
+- O certificado é uma declaração de conclusão de treinamento interno da Sem Limite Telecom.
+- A carga horária de 12 horas é a carga definida para esta trilha.
+- O código exibido é um código de emissão identificador; esta versão ainda não possui página pública de consulta/validação.
+- Para salvar o PDF, o navegador abre a impressão. Escolha “Salvar como PDF”.
+- Não é certificado de curso reconhecido pelo MEC ou por órgão externo.
+
+SEGURANÇA
+- Nunca publique a chave service_role.
+- Mantenha config.js com a chave pública anon/publishable.
+- Não compartilhe senhas dos colaboradores.
+
+NOTA: a proposta é gerada no navegador para impressão/salvar como PDF. Esta versão não armazena propostas no banco Supabase nem coleta assinatura eletrônica digital.
+
+MÓDULO CRM DE LEADS — R6
+- Cadastro de lead com contato, empresa, telefone, e-mail, localidade, interesse e observações.
+- Quadro com quatro etapas: Leads, Qualificado, Finalizado e Instalado.
+- Indicadores de quantidade por etapa.
+- Alteração de etapa e exclusão de registros.
+- Cada vendedor visualiza e gerencia os próprios leads; administrador ativo visualiza e gerencia todos.
+- Dados persistidos no Supabase com RLS.
+
+INSTALAÇÃO DO CRM
+1. Faça backup do repositório.
+2. No Supabase SQL Editor, execute UMA vez:
+   supabase/migrations/20261128_crm_leads_r6.sql
+3. Publique os arquivos da pasta R6 na raiz do GitHub, substituindo os arquivos correspondentes.
+4. Preserve config.js e não execute novamente schema.sql nem migrações antigas.
+5. Após a publicação, entre na Academia e teste o cadastro de um lead.
+
+Atenção: o CRM registra e acompanha leads; não envia mensagens WhatsApp automaticamente nesta versão.
