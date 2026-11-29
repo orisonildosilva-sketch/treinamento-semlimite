@@ -431,7 +431,22 @@ function generateCertificate(){
  w.document.close();
 }
 
-async function init(){const box=document.getElementById('login-error');try{if(!window.supabase||!window.supabase.createClient){throw new Error('A biblioteca de conexão não carregou. Verifique sua internet ou tente atualizar a página.')}if(!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY||window.SUPABASE_URL.includes('COLE_')||window.SUPABASE_ANON_KEY.includes('COLE_')){throw new Error('O arquivo config.js ainda não contém a URL e a chave pública do seu projeto Supabase.')}sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY);let recoveryEventSeen=false;sb.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){recoveryEventSeen=true;showPasswordRecovery();}});const {data:sessionData,error}=await sb.auth.getSession();if(error)throw error;const recoveryHash=location.hash.includes('type=recovery');const recoveryCode=new URLSearchParams(location.search).has('code');if((recoveryHash||recoveryCode)&&sessionData.session){showPasswordRecovery();}else if(recoveryHash||recoveryCode){showPasswordRecovery();const err=document.getElementById('recovery-error');err.textContent='O link foi reconhecido, mas a sessão de recuperação não foi validada. Solicite um novo e-mail e abra o link completo no mesmo navegador.';err.classList.remove('hidden');}box.classList.add('hidden');}catch(error){box.textContent=error.message||'Não foi possível iniciar a conexão. Confira config.js e tente novamente.';box.classList.remove('hidden');}}
+async function init(){const box=document.getElementById('login-error');try{if(!window.supabase||!window.supabase.createClient){throw new Error('A biblioteca de conexão não carregou. Verifique sua internet ou tente atualizar a página.')}if(!window.SUPABASE_URL||!window.SUPABASE_ANON_KEY||window.SUPABASE_URL.includes('COLE_')||window.SUPABASE_ANON_KEY.includes('COLE_')){throw new Error('O arquivo config.js ainda não contém a URL e a chave pública do seu projeto Supabase.')}sb=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_ANON_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:true,autoRefreshToken:true}});
+let recoveryEventSeen=false;
+sb.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){recoveryEventSeen=true;showPasswordRecovery();}});
+// Garante que o token recebido no link de recuperação seja convertido em sessão antes de exibir o formulário.
+const params=new URLSearchParams(location.hash.startsWith('#')?location.hash.slice(1):location.hash);
+const recoveryHash=params.get('type')==='recovery';
+const accessToken=params.get('access_token');
+const refreshToken=params.get('refresh_token');
+const queryParams=new URLSearchParams(location.search);
+const recoveryCode=queryParams.get('code');
+if(recoveryCode){const {error:exchangeError}=await sb.auth.exchangeCodeForSession(recoveryCode);if(exchangeError)throw exchangeError;}
+else if(recoveryHash&&accessToken&&refreshToken){const {error:setError}=await sb.auth.setSession({access_token:accessToken,refresh_token:refreshToken});if(setError)throw setError;}
+const {data:sessionData,error}=await sb.auth.getSession();if(error)throw error;
+if((recoveryHash||!!recoveryCode||recoveryEventSeen)&&sessionData.session){showPasswordRecovery();}
+else if(recoveryHash||recoveryCode){showPasswordRecovery();const err=document.getElementById('recovery-error');err.textContent='O link de recuperação chegou, mas a sessão não pôde ser validada ou expirou. Solicite um novo e-mail e abra o link completo.';err.classList.remove('hidden');}
+box.classList.add('hidden');}catch(error){box.textContent=error.message||'Não foi possível iniciar a conexão. Confira config.js e tente novamente.';box.classList.remove('hidden');}}
 window.addEventListener('DOMContentLoaded',()=>{init();});
 </script>
 <script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) { window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{})); }</script></body></html>

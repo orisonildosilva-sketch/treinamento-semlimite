@@ -1,5 +1,5 @@
 // Academia Sem Limite — cache atualizado para evitar servir a tela antiga.
-const CACHE = 'academia-sem-limite-2026-11-28-r6-3-2';
+const CACHE = 'academia-sem-limite-2026-11-28-r6-4-session-fix';
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll([

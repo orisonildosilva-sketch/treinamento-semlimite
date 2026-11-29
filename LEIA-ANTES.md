@@ -1,4 +1,4 @@
-ACADEMIA COMERCIAL SEM LIMITE — ATUALIZAÇÃO 2026.11.28-R6.3
+ACADEMIA COMERCIAL SEM LIMITE — ATUALIZAÇÃO 2026.11.28-R6.4 — CORREÇÃO DA SESSÃO DE RECUPERAÇÃO
 
 O QUE ESTA ATUALIZAÇÃO ADICIONA
 - Marca Sem Limite Telecom no cabeçalho.
@@ -89,3 +89,19 @@ PUBLICAÇÃO R6.3
 4. Aguarde a publicação e abra o site com Ctrl+F5.
 5. Solicite um NOVO e-mail de recuperação e abra o link completo no mesmo navegador.
 6. Se aparecer mensagem de sessão não validada, envie captura da tela e a URL sem tokens; nunca compartilhe access_token, refresh_token ou senha.
+
+
+CORREÇÃO R6.4 — RECUPERAÇÃO DE SENHA
+- Corrige o tratamento dos tokens access_token/refresh_token recebidos no fragmento do link de recuperação.
+- Suporta também o fluxo PKCE com parâmetro code, trocando-o por sessão antes de permitir a atualização da senha.
+- Mantém a sessão persistente e atualiza o cache do service worker.
+- Não exige SQL nem alteração no banco.
+
+INSTALAÇÃO DESTA CORREÇÃO
+1. Faça backup do repositório.
+2. Extraia este ZIP e abra a pasta Academia_Sem_Limite_Atualizacao_2026_R3.
+3. Envie para a raiz do repositório GitHub os arquivos index.html e sw.js, substituindo os atuais.
+4. NÃO substitua nem apague config.js.
+5. Aguarde o GitHub Pages publicar; depois abra o site e pressione Ctrl+Shift+R.
+6. Solicite um novo e-mail de recuperação e abra o link no mesmo navegador.
+7. A tela deve permitir salvar a nova senha. Se o link tiver expirado, solicite outro.
