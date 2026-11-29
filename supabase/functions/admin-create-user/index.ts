@@ -1,0 +1,31 @@
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
+Deno.serve(async (req) => {
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: cors });
+  const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
+  if (req.method !== 'POST') return json({ error: 'Método não permitido.' }, 405);
+  const url = Deno.env.get('SUPABASE_URL')!;
+  const anon = Deno.env.get('SUPABASE_ANON_KEY')!;
+  const service = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
+  const authHeader = req.headers.get('Authorization') || '';
+  const token = authHeader.replace(/^Bearer\s+/i, '');
+  if (!token) return json({ error: 'Sessão ausente.' }, 401);
+  const userClient = createClient(url, anon, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { persistSession: false } });
+  const adminClient = createClient(url, service, { auth: { persistSession: false } });
+  const { data: userData, error: userError } = await userClient.auth.getUser(token);
+  if (userError || !userData.user) return json({ error: 'Sessão inválida.' }, 401);
+  const { data: profile } = await adminClient.from('profiles').select('role,active').eq('id', userData.user.id).maybeSingle();
+  if (!profile || profile.role !== 'admin' || !profile.active) return json({ error: 'Acesso permitido somente ao administrador.' }, 403);
+  let body: any;
+  try { body = await req.json(); } catch { return json({ error: 'Dados inválidos.' }, 400); }
+  const name = String(body.name || '').trim();
+  const email = String(body.email || '').trim().toLowerCase();
+  const phone = String(body.phone || '').trim();
+  const password = String(body.password || '');
+  if (name.length < 2 || name.length > 80) return json({ error: 'Informe um nome entre 2 e 80 caracteres.' }, 400);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 120) return json({ error: 'E-mail inválido.' }, 400);
+  if (password.length < 10 || password.length > 128) return json({ error: 'A senha inicial deve ter entre 10 e 128 caracteres.' }, 400);
+  const { data, error } = await adminClient.auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { full_name: name, phone } });
+  if (error) return json({ error: error.message.includes('already') ? 'Já existe uma conta com esse e-mail.' : 'Não foi possível criar a conta.' }, 400);
+  return json({ ok: true, user: { id: data.user.id, email: data.user.email, name } }, 201);
+});

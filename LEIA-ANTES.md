@@ -1,4 +1,4 @@
-ACADEMIA COMERCIAL SEM LIMITE — ATUALIZAÇÃO 2026.11.28-R6.1
+ACADEMIA COMERCIAL SEM LIMITE — ATUALIZAÇÃO 2026.11.28-R6.3
 
 O QUE ESTA ATUALIZAÇÃO ADICIONA
 - Marca Sem Limite Telecom no cabeçalho.
@@ -75,3 +75,17 @@ PUBLICAÇÃO R6.2
 4. Solicite um NOVO e-mail de recuperação depois da publicação. Não reutilize o link antigo.
 5. Abra o link no mesmo navegador em que a Academia está publicada. Deve aparecer a tela “Crie sua nova senha”.
 6. Se o link abrir a tela de login comum, envie a URL que aparece na barra do navegador (apague qualquer token longo antes de compartilhar) e uma captura da tela. Nunca compartilhe access_token, refresh_token ou senha.
+
+
+CORREÇÃO R6.3 — EXIBIÇÃO DA TELA DE NOVA SENHA
+- Reforça a detecção do retorno do link de recuperação pelo fragmento type=recovery ou pelo parâmetro code.
+- Mostra a tela de nova senha quando o retorno é reconhecido; se a sessão não for validada, apresenta uma mensagem explicando que é necessário solicitar um novo link.
+- Atualiza a identificação do site e o cache do service worker.
+
+PUBLICAÇÃO R6.3
+1. Faça backup do repositório.
+2. Publique/substitua os arquivos desta pasta na raiz do repositório GitHub Pages.
+3. Preserve o arquivo config.js existente — não substitua nem apague.
+4. Aguarde a publicação e abra o site com Ctrl+F5.
+5. Solicite um NOVO e-mail de recuperação e abra o link completo no mesmo navegador.
+6. Se aparecer mensagem de sessão não validada, envie captura da tela e a URL sem tokens; nunca compartilhe access_token, refresh_token ou senha.
