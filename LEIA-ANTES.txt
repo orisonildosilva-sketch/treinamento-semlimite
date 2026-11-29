@@ -1,0 +1,10 @@
+ATUALIZAÇÃO R6.5 — CORREÇÃO DO LINK DE RECUPERAÇÃO
+
+1. No GitHub, abra o repositório treinamento-semlimite.
+2. Substitua index.html e sw.js pelos arquivos deste pacote.
+3. NÃO substitua config.js. O config.js deste ZIP de origem era um exemplo, não contém as credenciais reais do seu projeto.
+4. Aguarde o GitHub Pages publicar.
+5. Abra o site, pressione Ctrl+Shift+R e solicite um NOVO e-mail de recuperação.
+6. Abra o link no mesmo navegador em que abriu o site.
+
+A correção usa o fluxo PKCE do Supabase: o SDK processa ?code= uma única vez. Também mantém compatibilidade com links antigos que usam #access_token. Não execute SQL.
